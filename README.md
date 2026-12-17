@@ -1,6 +1,6 @@
-# Ansible Collection: iamgini.compliance
+# Compliance Automation Service (CAS)
 
-Platform-agnostic compliance automation framework — OpenSCAP for Linux, `infra.windows_ops` for Windows.
+Platform-agnostic compliance automation built for Red Hat Ansible Automation Platform. OpenSCAP for Linux, `infra.windows_ops` for Windows.
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Ansible](https://img.shields.io/badge/ansible-2.14%2B-green.svg)](https://www.ansible.com/)
@@ -27,8 +27,8 @@ Both pipelines use the same `compliance_skip_rules` exception pattern and are AA
 ## Quick Start
 
 ```bash
-# Install
-ansible-galaxy collection install iamgini.compliance
+# Clone the repository and add it as an AAP Project
+git clone https://github.com/iamgini/ansible-compliance-automation-service
 ansible-galaxy collection install -r collections/requirements.yml
 
 # Linux: scan
@@ -47,10 +47,10 @@ ansible-playbook playbooks/windows_stig.yml
 ansible-playbook playbooks/<playbook>.yml --check
 ```
 
-## Collection Structure
+## Project Structure
 
 ```
-iamgini.compliance/
+ansible-compliance-automation-service/
 ├── playbooks/
 │   ├── oscap_site.yml            # Linux: all phases (scan→parse→generate→commit)
 │   ├── oscap_scan.yml            # Linux: OpenSCAP scan
@@ -170,20 +170,20 @@ AAP Configuration-as-Code definitions are available in the companion [`ansible-a
 
 ## Coverage Reports
 
-Gap analysis comparing community roles/tools against official CIS/STIG benchmarks.
+Gap analysis comparing scanning tools against official CIS/STIG benchmarks.
 
 | Report | Benchmark | Role/Tool | Coverage |
 |--------|-----------|-----------|----------|
 | [RHEL 9 CIS L1 Server](coverage-reports/CIS-RHEL9-Coverage-Report.md) | CIS RHEL 9 v3.0.0 | `RedHatOfficial.rhel9_cis_server_l1` | ~68% |
 | [Singapore IM8](coverage-reports/IM8-Coverage-Report.md) | IM8 ICT&SS (19 controls) | CIS roles + `infra.windows_ops` | 47% direct, 42% partial |
 
-## Related Projects
+## Scanning Engine Support
 
-| Project | Support Level | Description |
-|---------|--------------|-------------|
+| Component | Support Level | Description |
+|-----------|--------------|-------------|
 | [OpenSCAP](https://www.open-scap.org/) (`openscap-scanner`) | Red Hat supported (RHEL RPM) | SCAP scanner — supported when installed from RHEL repos |
-| [SCAP Security Guide](https://github.com/ComplianceAsCode/content) (`scap-security-guide`) | Red Hat supported (RHEL RPM) | SSG datastreams — supported when installed from RHEL repos; upstream GitHub is community |
-| [infra.windows_ops](https://github.com/redhat-cop/infra.windows_ops) | Red Hat CoP validated | Windows CIS/STIG roles — Red Hat tested, community maintained |
+| [SCAP Security Guide](https://github.com/ComplianceAsCode/content) (`scap-security-guide`) | Red Hat supported (RHEL RPM) | SSG datastreams — supported when installed from RHEL repos |
+| [infra.windows_ops](https://github.com/redhat-cop/infra.windows_ops) | Red Hat CoP validated | Windows CIS/STIG roles — Red Hat tested |
 | [RedHatOfficial CIS roles](https://github.com/orgs/RedHatOfficial/repositories?q=cis) | Community | Auto-generated RHEL CIS roles (alternative to `oscap generate fix`) |
 
 ## License

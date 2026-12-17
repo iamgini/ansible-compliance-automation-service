@@ -8,7 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - Unreleased
 
 ### Added
-- OpenSCAP compliance scanning and remediation framework for Linux
+- Compliance Automation Service (CAS) — AAP-native compliance automation framework
+- OpenSCAP scanning and remediation framework for Linux
 - Roles: `oscap_scan`, `oscap_parse`, `oscap_generate_fix`, `report_server`, `exception_handler`
 - Linux playbooks: `oscap_scan`, `oscap_parse`, `oscap_generate_fix`, `oscap_remediate`, `oscap_rescan`, `oscap_site`
 - Windows CIS Benchmark hardening via `infra.windows_ops` (`windows_cis.yml`)

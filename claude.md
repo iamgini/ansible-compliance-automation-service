@@ -1,8 +1,8 @@
-# CLAUDE.md — Compliance-as-Code Framework
+# CLAUDE.md — Compliance Automation Service (CAS)
 
 ## Project overview
 
-This project builds a service-ready, AAP-native Compliance-as-Code framework.
+This project is the **Compliance Automation Service (CAS)** — a service-ready, AAP-native compliance automation framework.
 It uses OpenSCAP + ComplianceAsCode/content to automate security scanning and
 remediation for enterprise customers across RHEL (Phase 1–3) and Windows (Phase 4+).
 
